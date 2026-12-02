@@ -1,6 +1,6 @@
 # CRRT Rx — App Store Connect listing (draft)
 
-Price: **Free**. Account: Dr D’s current individual Apple Developer account (same team as K Swipe). Bundle ID: `com.drd.crrtrx`. Version **1.0**, build **1**. Category: **Medical**.
+Price: **Free**. Account: Dr D’s current individual Apple Developer account (same team as K Swipe). Bundle ID: `com.drd.crrtrx`. Version **1.0**, build **3**. Category: **Medical**.
 
 Privacy Policy and Support URLs are not live yet. `privacy.html` and `support.html` are on the `ios-wrap` branch only. After Dr D OKs a merge to `main`:
 
@@ -78,7 +78,7 @@ First release. Educational CRRT prescribing tool for nephrologists.
 
 ## Review notes (App Review Information)
 
-CRRT Rx is a fully offline educational calculator for nephrologists. It is a Capacitor iOS app that bundles its HTML, CSS, and JavaScript in the app binary (ios/App/App/public/). It does not load a remote website, does not require a network connection, and has no login, ads, or analytics.
+CRRT Rx is a fully offline educational calculator for nephrologists. It is a Capacitor iOS app that bundles its HTML, CSS, and JavaScript in the app binary (ios/App/App/public/). It does not load a remote website and works fully offline; it uses the network only if the user taps a citation link, which opens the source in Safari. It has no login, ads, or analytics. Every formula is cited, with a Sources button on the main screen and a source line under each result.
 
 The content was signed off by Dr Amar Damodar (nephrologist) on 14 November 2026. Every formula and citation is listed in the in-app About sheets and in CONTENT_REVIEW.md, which is included in the app bundle.
 

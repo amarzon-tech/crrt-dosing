@@ -12,7 +12,7 @@ Do not merge this `ios-wrap` branch to `main` until Dr D says so. The live site 
 - After a web change on this branch: `npm run ios:sync`.
 - Devices: iPhone and iPad, all orientations. Deployment target iOS 15. Safe-area insets are respected (`viewport-fit=cover` and `env(safe-area-inset-*)`), with a status-bar cover so scrolled text does not draw under the notch.
 - Export compliance: `ITSAppUsesNonExemptEncryption=false`.
-- No analytics, no network requirement, no login, no ads. Service worker is not registered inside the native WebView.
+- No analytics, no login, no ads. Works fully offline; the network is used only if the user taps a citation link, which opens in Safari. Service worker is not registered inside the native WebView.
 - App icon: 1024×1024 RGB, no alpha, in `ios/App/App/Assets.xcassets/AppIcon.appiconset/`.
 
 ## Privacy and support URLs
