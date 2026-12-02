@@ -633,7 +633,7 @@
         <p>Rates in mL/h, Qb in mL/min, dose in mL/kg/h, Hct as % or fraction.</p>
         <h4>Citation</h4>
         <p>KDIGO Clinical Practice Guideline for Acute Kidney Injury. <em>Kidney Int Suppl.</em> 2012;2:1-138, recommendation <strong>5.8.4</strong> (recommendation 5.8.3 is intermittent Kt/V 3.9): “We recommend delivering an effluent volume of 20–25 ml/kg/h for CRRT in AKI (1A). This will usually require a higher prescription of effluent volume.” Rationale (p. 114): “In clinical practice, in order to achieve a delivered dose of 20–25 ml/kg/h, it is generally necessary to prescribe in the range of 25–30 ml/kg/h, and to minimize interruptions in CRRT.” Evidence: ATN — Palevsky et al., <em>N Engl J Med.</em> 2008;359:7-20. RENAL — Bellomo et al., <em>N Engl J Med.</em> 2009;361:1627-1638.</p>
-        <p>Predilution factor: Macedo E, Mehta RL. Continuous dialysis therapies: Core Curriculum 2016. <em>Am J Kidney Dis.</em> 2016;68:645-661. <a href="https://doi.org/10.1053/j.ajkd.2016.03.427" target="_blank" rel="noopener">doi:10.1053/j.ajkd.2016.03.427</a>.</p>
+        <p>Predilution factor: Macedo E, Mehta RL. Continuous dialysis therapies: Core Curriculum 2016. <em>Am J Kidney Dis.</em> 2016;68:645-657. <a href="https://doi.org/10.1053/j.ajkd.2016.03.427" target="_blank" rel="noopener">doi:10.1053/j.ajkd.2016.03.427</a>.</p>
         <h4>Caveats</h4>
         <ul>
           <li>Delivered dose here is time-weighted effluent. KDIGO also notes that filter efficiency declines; we do not invent a filter-efficiency coefficient.</li>
@@ -671,7 +671,7 @@
         Min Qb for FF = 0.25: &nbsp;Qb = (Quf / 0.25 − Qpre) / (60 × (1 − Hct))</p>
         <h4>Citation</h4>
         <p>Neri M, et al. Nomenclature for renal replacement therapy in AKI: basic principles. <em>Crit Care.</em> 2016;20:318. <a href="https://doi.org/10.1186/s13054-016-1489-9" target="_blank" rel="noopener">doi:10.1186/s13054-016-1489-9</a>.</p>
-        <p>Murugan R, Hoste E, Mehta RL, et al. Precision fluid management in CRRT. <em>Blood Purif.</em> 2016. <a href="https://doi.org/10.1159/000448528" target="_blank" rel="noopener">doi:10.1159/000448528</a> — “A high FF (&gt;0.25) is typically associated with increased risk of poor filter performance and clotting.”</p>
+        <p>Murugan R, Hoste E, Mehta RL, et al. Precision fluid management in CRRT. <em>Blood Purif.</em> 2016;42:266-278. <a href="https://doi.org/10.1159/000448528" target="_blank" rel="noopener">doi:10.1159/000448528</a> — “A high FF (&gt;0.25) is typically associated with increased risk of poor filter performance and clotting.”</p>
         <h4>Caveats / judgment</h4>
         <ul>
           <li>The 20–25% caution is practice-based, <strong>not</strong> a KDIGO numeric target.</li>
@@ -770,7 +770,7 @@
         </ul>
         <h4>Also cited</h4>
         <p>Link A, et al. Total-to-ionized calcium ratio predicts mortality in CRRT with citrate anticoagulation. <em>Crit Care.</em> 2012;16:R97. <a href="https://doi.org/10.1186/cc11363" target="_blank" rel="noopener">doi:10.1186/cc11363</a> — ratio ≥ 2.4 independently predicted 28-day mortality.</p>
-        <p>Meier-Kriesche HU, et al. <em>Crit Care Med.</em> 2001;29:748-752 (PMID 11373461) — early report of a raised total-to-ionized calcium ratio during citrate CVVHD, all in liver failure.</p>
+        <p>Meier-Kriesche HU, et al. Increased total to ionized calcium ratio during continuous venovenous hemodialysis with regional citrate anticoagulation. <em>Crit Care Med.</em> 2001;29:748-752 (PMID 11373461) — early report of a raised total-to-ionized calcium ratio during citrate CVVHD, all in liver failure.</p>
         <h4>Calcium ratio check (arithmetic)</h4>
         <p class="eq">Ratio = total Ca (mmol/L) ÷ ionized Ca (mmol/L)<br>mg/dL ÷ 4 = mmol/L</p>
         <p>Main flag: a ratio above 2.5 (Prismocitrate 18 trial, NCT05399537). A reading above 2.25 is noted as “consider” (Oudemans-van Straaten 2012). Exactly 2.5 is not above the trial flag, so it stays in the “consider” band. Supporting literature: Schneider 2017, usual recognized cut-off of 2.5. Screening marker only.</p>`,
@@ -786,8 +786,8 @@
     kdigo: {
       short: "KDIGO 2012",
       cite: "KDIGO Clinical Practice Guideline for Acute Kidney Injury. <em>Kidney Int Suppl.</em> 2012;2:1-138. Recommendation 5.8.4 (effluent dose); chapter 5.3 (anticoagulation).",
-      url: "https://kdigo.org/guidelines/acute-kidney-injury/",
-      label: "kdigo.org guideline page",
+      url: "https://kdigo.org/wp-content/uploads/2016/10/KDIGO-2012-AKI-Guideline-English.pdf",
+      label: "KDIGO 2012 AKI guideline (PDF)",
     },
     atn: {
       short: "ATN 2008",
@@ -803,7 +803,7 @@
     },
     macedo: {
       short: "Macedo 2016",
-      cite: "Macedo E, Mehta RL. Continuous dialysis therapies: Core Curriculum 2016. <em>Am J Kidney Dis.</em> 2016;68:645-661.",
+      cite: "Macedo E, Mehta RL. Continuous dialysis therapies: Core Curriculum 2016. <em>Am J Kidney Dis.</em> 2016;68:645-657.",
       url: "https://doi.org/10.1053/j.ajkd.2016.03.427",
       label: "doi:10.1053/j.ajkd.2016.03.427",
     },
@@ -815,7 +815,7 @@
     },
     murugan: {
       short: "Murugan 2016",
-      cite: "Murugan R, Hoste E, Mehta RL, et al. Precision fluid management in CRRT. <em>Blood Purif.</em> 2016.",
+      cite: "Murugan R, Hoste E, Mehta RL, et al. Precision fluid management in CRRT. <em>Blood Purif.</em> 2016;42:266-278.",
       url: "https://doi.org/10.1159/000448528",
       label: "doi:10.1159/000448528",
     },
@@ -887,7 +887,7 @@
     },
     meier: {
       short: "Meier-Kriesche 2001",
-      cite: "Meier-Kriesche HU, et al. <em>Crit Care Med.</em> 2001;29:748-752.",
+      cite: "Meier-Kriesche HU, et al. Increased total to ionized calcium ratio during continuous venovenous hemodialysis with regional citrate anticoagulation. <em>Crit Care Med.</em> 2001;29:748-752.",
       url: "https://pubmed.ncbi.nlm.nih.gov/11373461/",
       label: "PubMed 11373461",
     },
@@ -977,9 +977,30 @@
     }, 280);
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
+
+  function isNativeApp() {
+    return !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+  }
+  /* Citation links must open in Safari, not the Capacitor WebView.
+     Capacitor 8.5 iOS WebViewDelegationHandler.createWebViewWith sends
+     target=_blank / window.open requests to UIApplication.shared.open.
+     decidePolicyFor also hands unlisted hosts to the system browser;
+     server.allowNavigation is empty, so citation hosts are not allowed
+     inside the WebView. This listener still intercepts http(s) clicks
+     when running natively so a publisher page never loads in-app.
+     mailto: and relative links are left alone. The web build is unchanged. */
+  function openInSafari(url) {
+    window.open(url, "_blank", "noopener,noreferrer");
+  }
   document.addEventListener("click", (e) => {
     const btn = e.target.closest("[data-about]");
     if (btn) openSheet(btn.getAttribute("data-about"));
+    const a = e.target.closest("a[href]");
+    if (!a || !isNativeApp()) return;
+    const href = a.href || a.getAttribute("href") || "";
+    if (!/^https?:\/\//i.test(href)) return;
+    e.preventDefault();
+    openInSafari(href);
   });
   overlay.addEventListener("click", closeSheet);
   $("sheet-close").addEventListener("click", closeSheet);

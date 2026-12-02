@@ -241,7 +241,7 @@ isTrue(/counted toward the dose/.test(app) && /citrateExceedsTarget/.test(read("
 isTrue(/rx-note/.test(app) && /rx-note/.test(read("css/standalone.css")), "dose-cut note is styled as sentence-case body text, not an uppercase section");
 isTrue(/- \[x\] Sign-off \(Dr D, 14 Nov 2026\): Prismocitrate 18 rate, counting citrate toward the dose, and calcium infusion per protocol/.test(review), "citrate rate and dose-cut item is signed off");
 isTrue(/DRAFT\s*=\s*false/.test(read("js/config.js")), "DRAFT is false");
-isTrue(/crrt-dosing-v18/.test(read("sw.js")), "service-worker cache version is bumped");
+isTrue(/crrt-dosing-v19/.test(read("sw.js")), "service-worker cache version is bumped");
 
 section("Citations (App Review guideline 1.4.1): Sources button, sheet, per-result source links");
 {
@@ -259,7 +259,7 @@ section("Citations (App Review guideline 1.4.1): Sources button, sheet, per-resu
   isTrue((html.match(/class="src-line/g) || []).length >= 10, "at least 10 source lines across the steps");
   isTrue(/target="_blank" rel="noopener noreferrer"/.test(app), "source links open outside the app");
   const approved = [
-    "https://kdigo.org/guidelines/acute-kidney-injury/",
+    "https://kdigo.org/wp-content/uploads/2016/10/KDIGO-2012-AKI-Guideline-English.pdf",
     "https://pubmed.ncbi.nlm.nih.gov/18492867/",
     "https://pubmed.ncbi.nlm.nih.gov/19846848/",
     "https://doi.org/10.1053/j.ajkd.2016.03.427",
@@ -280,6 +280,15 @@ section("Citations (App Review guideline 1.4.1): Sources button, sheet, per-resu
     "https://doi.org/10.1186/cc11485",
   ];
   isTrue(urls.every((u) => approved.includes(u)) && approved.every((u) => urls.includes(u)), "reference urls match the reviewed list");
+  isTrue(urls[refKeys.indexOf("kdigo")].includes("KDIGO-2012-AKI-Guideline-English.pdf"), "KDIGO link is the 2012 AKI guideline PDF");
+  isTrue(/Am J Kidney Dis\.<\/em> 2016;68:645-657/.test(app), "Macedo page range is 645-657");
+  isTrue(/Blood Purif\.<\/em> 2016;42:266-278/.test(app), "Murugan citation includes 42:266-278");
+  isTrue(/Meier-Kriesche HU, et al\. Increased total to ionized calcium ratio during continuous venovenous hemodialysis with regional citrate anticoagulation/.test(app), "Meier-Kriesche 2001 title is present");
+  isTrue(/min-height:\s*44px/.test(read("css/standalone.css")) && /min-width:\s*44px/.test(read("css/standalone.css")), "Sources button is at least 44px tall and wide");
+  isTrue(!/\.src-btn span \{ display:\s*none/.test(read("css/standalone.css")), "Sources label is not hidden on small screens");
+  isTrue(/function openInSafari/.test(app) && /isNativeApp\(\)/.test(app) && /window\.open\(url, "_blank"/.test(app), "native http(s) clicks are opened with window.open _blank (Safari via Capacitor)");
+  const cap = JSON.parse(read("capacitor.config.json"));
+  isTrue(Array.isArray(cap.server && cap.server.allowNavigation) && cap.server.allowNavigation.length === 0, "server.allowNavigation is empty so citation hosts are not loaded in the WebView");
   isTrue(!/google-analytics|gtag|analytics|sentry|segment\.com/i.test(app + html), "no analytics added");
 }
 

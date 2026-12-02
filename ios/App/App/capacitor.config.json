@@ -1,11 +1,14 @@
 {
-	"appId": "com.drd.crrtrx",
-	"appName": "CRRT Rx",
-	"webDir": "www",
-	"ios": {
-		"contentInset": "never",
-		"backgroundColor": "#eef2f8",
-		"preferredContentMode": "mobile"
-	},
-	"packageClassList": []
+  "appId": "com.drd.crrtrx",
+  "appName": "CRRT Rx",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#eef2f8",
+    "preferredContentMode": "mobile"
+  },
+  "packageClassList": [],
+  "server": {
+    "allowNavigation": []
+  }
 }

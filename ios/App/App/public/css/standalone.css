@@ -574,10 +574,12 @@ body::before {
 .src-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
-  min-height: 40px;
+  min-height: 44px;
+  min-width: 44px;
   padding: 0 14px 0 12px;
-  border-radius: 20px;
+  border-radius: 22px;
   background: var(--teal);
   color: #fff;
   font-size: 14px;
@@ -613,6 +615,5 @@ body::before {
 .sheet .src-list a { display: inline-block; padding: 2px 0; text-decoration: underline; text-underline-offset: 2px; }
 @media print { .src-line, .src-btn { display: none !important; } }
 @media (max-width: 380px) {
-  .src-btn span { display: none; }
-  .src-btn { padding: 0 12px; }
+  .src-btn { padding: 0 12px 0 10px; font-size: 13px; gap: 5px; }
 }

@@ -1,5 +1,5 @@
 /* Offline cache for CRRT Rx. No network after first load. */
-const CACHE = "crrt-dosing-v18";
+const CACHE = "crrt-dosing-v19";
 const ASSETS = [
   "./",
   "./index.html",

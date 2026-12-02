@@ -126,7 +126,7 @@
    * DF = Qp / (Qp + Qpre)
    * Effective effluent for urea (sieving coefficient ≈ 1) ≈ Qeff × DF.
    * Macedo E, Mehta RL. Continuous dialysis therapies: Core Curriculum 2016.
-   *   Am J Kidney Dis. 2016;68:645-661. doi:10.1053/j.ajkd.2016.03.427
+   *   Am J Kidney Dis. 2016;68:645-657. doi:10.1053/j.ajkd.2016.03.427
    * Also discussed in KDIGO AKI 2012 (predilution reduces actual dose vs effluent).
    */
   function predilutionFactor(qpMlH, qpreMlH) {

@@ -62,7 +62,7 @@ Delivered ≈ corrected × (1 − downtime fraction)
 
 **Citation**
 
-KDIGO Clinical Practice Guideline for Acute Kidney Injury. *Kidney Int Suppl.* 2012;2:1-138. Evidence: Palevsky PM et al. (ATN). *N Engl J Med.* 2008;359:7-20. Bellomo R et al. (RENAL). *N Engl J Med.* 2009;361:1627-1638. Predilution factor: Macedo E, Mehta RL. Continuous dialysis therapies: Core Curriculum 2016. *Am J Kidney Dis.* 2016;68:645-661. [doi:10.1053/j.ajkd.2016.03.427](https://doi.org/10.1053/j.ajkd.2016.03.427)
+KDIGO Clinical Practice Guideline for Acute Kidney Injury. *Kidney Int Suppl.* 2012;2:1-138. Evidence: Palevsky PM et al. (ATN). *N Engl J Med.* 2008;359:7-20. Bellomo R et al. (RENAL). *N Engl J Med.* 2009;361:1627-1638. Predilution factor: Macedo E, Mehta RL. Continuous dialysis therapies: Core Curriculum 2016. *Am J Kidney Dis.* 2016;68:645-657. [doi:10.1053/j.ajkd.2016.03.427](https://doi.org/10.1053/j.ajkd.2016.03.427)
 
 **Caveats**
 
@@ -115,7 +115,7 @@ The minimum-Qb rearrangement is derived from the FF equation, not a published �
 
 Neri M, et al. Nomenclature for renal replacement therapy in AKI: basic principles. *Crit Care.* 2016;20:318. [doi:10.1186/s13054-016-1489-9](https://doi.org/10.1186/s13054-016-1489-9)
 
-Murugan R, Hoste E, Mehta RL, et al. Precision fluid management in CRRT. *Blood Purif.* 2016. [doi:10.1159/000448528](https://doi.org/10.1159/000448528) — “A high FF (>0.25) is typically associated with increased risk of poor filter performance and clotting.”
+Murugan R, Hoste E, Mehta RL, et al. Precision fluid management in CRRT. *Blood Purif.* 2016;42:266-278. [doi:10.1159/000448528](https://doi.org/10.1159/000448528) — “A high FF (>0.25) is typically associated with increased risk of poor filter performance and clotting.”
 
 **Judgment / disagreement (please decide)**
 
