@@ -241,7 +241,47 @@ isTrue(/counted toward the dose/.test(app) && /citrateExceedsTarget/.test(read("
 isTrue(/rx-note/.test(app) && /rx-note/.test(read("css/standalone.css")), "dose-cut note is styled as sentence-case body text, not an uppercase section");
 isTrue(/- \[x\] Sign-off \(Dr D, 14 Nov 2026\): Prismocitrate 18 rate, counting citrate toward the dose, and calcium infusion per protocol/.test(review), "citrate rate and dose-cut item is signed off");
 isTrue(/DRAFT\s*=\s*false/.test(read("js/config.js")), "DRAFT is false");
-isTrue(/crrt-dosing-v17/.test(read("sw.js")), "service-worker cache version is bumped");
+isTrue(/crrt-dosing-v18/.test(read("sw.js")), "service-worker cache version is bumped");
+
+section("Citations (App Review guideline 1.4.1): Sources button, sheet, per-result source links");
+{
+  const refsBlock = (app.match(/const REFS = \{[\s\S]*?\n  \};/) || [""])[0];
+  const refKeys = Array.from(refsBlock.matchAll(/^    (\w+): \{/gm)).map((m) => m[1]);
+  const urls = Array.from(refsBlock.matchAll(/url: "([^"]+)"/g)).map((m) => m[1]);
+  isTrue(refKeys.length === 19 && urls.length === refKeys.length, "every reference has a url");
+  isTrue(urls.every((u) => /^https:\/\//.test(u)), "all reference urls are https");
+  isTrue(/id="sources-btn"[^>]*data-about="sources"/.test(html), "header has a Sources button that opens the sources sheet");
+  isTrue(html.indexOf('id="sources-btn"') > 0 && html.indexOf('id="sources-btn"') < html.indexOf('id="stepper"'), "Sources button is in the header above the steps");
+  isTrue(/ABOUT\.sources\s*=/.test(app), "Sources sheet content exists");
+  const srcKeys = Array.from(html.matchAll(/class="src-line[^"]*"[^>]*data-src="([^"]+)"/g)).flatMap((m) => m[1].split(/\s+/));
+  isTrue(srcKeys.length >= 20, "result source lines exist (" + srcKeys.length + " references used)");
+  isTrue(srcKeys.every((k) => refKeys.includes(k)), "every source line uses a known reference");
+  isTrue((html.match(/class="src-line/g) || []).length >= 10, "at least 10 source lines across the steps");
+  isTrue(/target="_blank" rel="noopener noreferrer"/.test(app), "source links open outside the app");
+  const approved = [
+    "https://kdigo.org/guidelines/acute-kidney-injury/",
+    "https://pubmed.ncbi.nlm.nih.gov/18492867/",
+    "https://pubmed.ncbi.nlm.nih.gov/19846848/",
+    "https://doi.org/10.1053/j.ajkd.2016.03.427",
+    "https://doi.org/10.1186/s13054-016-1489-9",
+    "https://doi.org/10.1159/000448528",
+    "https://pubmed.ncbi.nlm.nih.gov/17563874/",
+    "https://doi.org/10.1186/cc5937",
+    "https://pubmed.ncbi.nlm.nih.gov/8808122/",
+    "https://pubmed.ncbi.nlm.nih.gov/10548211/",
+    "https://clinicaltrials.gov/study/NCT05399537",
+    "https://corpturkey-site.baxterdigital.net/sites/g/files/ebysai1366/files/2019-03/prismocitrate%2018-0.pdf",
+    "https://assets.hpra.ie/products/Human/21433/Licence_PA25288-008-001_04112026153259.pdf",
+    "https://doi.org/10.1186/cc11645",
+    "https://doi.org/10.1186/s13054-017-1880-1",
+    "https://doi.org/10.2215/CJN.01280214",
+    "https://doi.org/10.1186/cc11363",
+    "https://pubmed.ncbi.nlm.nih.gov/11373461/",
+    "https://doi.org/10.1186/cc11485",
+  ];
+  isTrue(urls.every((u) => approved.includes(u)) && approved.every((u) => urls.includes(u)), "reference urls match the reviewed list");
+  isTrue(!/google-analytics|gtag|analytics|sentry|segment\.com/i.test(app + html), "no analytics added");
+}
 
 console.log("\n────────────────────────────────────────");
 console.log(`Passed: ${passed}   Failed: ${failed}`);

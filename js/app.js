@@ -131,6 +131,7 @@
     if ($("c-cvvh-repl-wrap")) $("c-cvvh-repl-wrap").classList.toggle("hidden", !(cvvh || hdf));
     if ($("c-split-note")) $("c-split-note").classList.toggle("hidden", !hdf);
     if ($("c-kdigo-mod-note")) $("c-kdigo-mod-note").classList.toggle("hidden", scuf);
+    if ($("c-kdigo-src")) $("c-kdigo-src").classList.toggle("hidden", scuf);
     if ($("c-scuf-mod-note")) $("c-scuf-mod-note").classList.toggle("hidden", !scuf);
     if ($("optional-card")) $("optional-card").classList.toggle("hidden", scuf);
     ["dc-pres-row", "dc-del-row", "c-corr-metric", "c-flow-dose-note"].forEach((id) => {
@@ -776,6 +777,178 @@
     },
   };
 
+  /* ── Source links (citations) ──
+     Every reference below is already cited in the About sheets, the
+     "Details & sources" lists, or CONTENT_REVIEW.md. This table only adds
+     tappable links to them. Links open outside the app (Safari); the app
+     itself makes no network requests. */
+  const REFS = {
+    kdigo: {
+      short: "KDIGO 2012",
+      cite: "KDIGO Clinical Practice Guideline for Acute Kidney Injury. <em>Kidney Int Suppl.</em> 2012;2:1-138. Recommendation 5.8.4 (effluent dose); chapter 5.3 (anticoagulation).",
+      url: "https://kdigo.org/guidelines/acute-kidney-injury/",
+      label: "kdigo.org guideline page",
+    },
+    atn: {
+      short: "ATN 2008",
+      cite: "Palevsky PM, et al. (VA/NIH ATN). Intensity of renal support in critically ill patients with acute kidney injury. <em>N Engl J Med.</em> 2008;359:7-20.",
+      url: "https://pubmed.ncbi.nlm.nih.gov/18492867/",
+      label: "PubMed 18492867",
+    },
+    renal: {
+      short: "RENAL 2009",
+      cite: "Bellomo R, et al. (RENAL). Intensity of continuous renal-replacement therapy in critically ill patients. <em>N Engl J Med.</em> 2009;361:1627-1638.",
+      url: "https://pubmed.ncbi.nlm.nih.gov/19846848/",
+      label: "PubMed 19846848",
+    },
+    macedo: {
+      short: "Macedo 2016",
+      cite: "Macedo E, Mehta RL. Continuous dialysis therapies: Core Curriculum 2016. <em>Am J Kidney Dis.</em> 2016;68:645-661.",
+      url: "https://doi.org/10.1053/j.ajkd.2016.03.427",
+      label: "doi:10.1053/j.ajkd.2016.03.427",
+    },
+    neri: {
+      short: "Neri 2016",
+      cite: "Neri M, et al. Nomenclature for renal replacement therapy in AKI: basic principles. <em>Crit Care.</em> 2016;20:318.",
+      url: "https://doi.org/10.1186/s13054-016-1489-9",
+      label: "doi:10.1186/s13054-016-1489-9",
+    },
+    murugan: {
+      short: "Murugan 2016",
+      cite: "Murugan R, Hoste E, Mehta RL, et al. Precision fluid management in CRRT. <em>Blood Purif.</em> 2016.",
+      url: "https://doi.org/10.1159/000448528",
+      label: "doi:10.1159/000448528",
+    },
+    joannidis07: {
+      short: "Joannidis 2007",
+      cite: "Joannidis M, Kountchev J, Rauchenzauner M, et al. Enoxaparin vs. unfractionated heparin for anticoagulation during continuous veno-venous hemofiltration: a randomized controlled crossover study. <em>Intensive Care Med.</em> 2007;33:1571-1579.",
+      url: "https://pubmed.ncbi.nlm.nih.gov/17563874/",
+      label: "PubMed 17563874",
+    },
+    joannidis07b: {
+      short: "Joannidis &amp; Oudemans-van Straaten 2007",
+      cite: "Joannidis M, Oudemans-van Straaten HM. Clinical review: Patency of the circuit in continuous renal replacement therapy. <em>Crit Care.</em> 2007;11:218.",
+      url: "https://doi.org/10.1186/cc5937",
+      label: "doi:10.1186/cc5937",
+    },
+    wetering: {
+      short: "van de Wetering 1996",
+      cite: "van de Wetering J, Westendorp RG, van der Hoeven JG, et al. Heparin use in continuous renal replacement procedures: the struggle between filter coagulation and patient hemorrhage. <em>J Am Soc Nephrol.</em> 1996;7:145-150.",
+      url: "https://pubmed.ncbi.nlm.nih.gov/8808122/",
+      label: "PubMed 8808122",
+    },
+    reeves: {
+      short: "Reeves 1999",
+      cite: "Reeves JH, Cumming AR, Gallagher L, et al. A controlled trial of low-molecular-weight heparin (dalteparin) versus unfractionated heparin as anticoagulant during continuous venovenous hemodialysis with filtration. <em>Crit Care Med.</em> 1999;27:2224-2228.",
+      url: "https://pubmed.ncbi.nlm.nih.gov/10548211/",
+      label: "PubMed 10548211",
+    },
+    nct: {
+      short: "NCT05399537",
+      cite: "Safety Evaluation of Prismocitrate 18 in Patients Receiving CRRT. ClinicalTrials.gov identifier: NCT05399537.",
+      url: "https://clinicaltrials.gov/study/NCT05399537",
+      label: "clinicaltrials.gov/study/NCT05399537",
+    },
+    ifu: {
+      short: "Prismocitrate 18/0 label",
+      cite: "Prismocitrate 18/0 Instruction for use. Bieffe Medital S.p.A. (Baxter), D13000165 Ver. 4.0.",
+      url: "https://corpturkey-site.baxterdigital.net/sites/g/files/ebysai1366/files/2019-03/prismocitrate%2018-0.pdf",
+      label: "Baxter instruction for use (PDF)",
+    },
+    smpc: {
+      short: "Regiocit SmPC",
+      cite: "Regiocit Solution for haemofiltration. Summary of Product Characteristics, Health Products Regulatory Authority, 4 November 2026, PA25288/008/001.",
+      url: "https://assets.hpra.ie/products/Human/21433/Licence_PA25288-008-001_04112026153259.pdf",
+      label: "HPRA SmPC (PDF)",
+    },
+    oudemans: {
+      short: "Oudemans-van Straaten 2012",
+      cite: "Oudemans-van Straaten HM, Ostermann M. Bench-to-bedside review: Citrate for continuous renal replacement therapy, from science to practice. <em>Crit Care.</em> 2012;16:249.",
+      url: "https://doi.org/10.1186/cc11645",
+      label: "doi:10.1186/cc11645",
+    },
+    schneider: {
+      short: "Schneider 2017",
+      cite: "Schneider AG, Journois D, Rimmelé T. Complications of regional citrate anticoagulation: accumulation or overload? <em>Crit Care.</em> 2017;21:281.",
+      url: "https://doi.org/10.1186/s13054-017-1880-1",
+      label: "doi:10.1186/s13054-017-1880-1",
+    },
+    morabito: {
+      short: "Morabito 2014",
+      cite: "Morabito S, Pistolesi V, Tritapepe L, Fiaccadori E. Regional citrate anticoagulation for RRTs in critically ill patients with AKI. <em>Clin J Am Soc Nephrol.</em> 2014;9:2173-2188.",
+      url: "https://doi.org/10.2215/CJN.01280214",
+      label: "doi:10.2215/CJN.01280214",
+    },
+    link: {
+      short: "Link 2012",
+      cite: "Link A, et al. Total-to-ionized calcium ratio predicts mortality in CRRT with citrate anticoagulation. <em>Crit Care.</em> 2012;16:R97.",
+      url: "https://doi.org/10.1186/cc11363",
+      label: "doi:10.1186/cc11363",
+    },
+    meier: {
+      short: "Meier-Kriesche 2001",
+      cite: "Meier-Kriesche HU, et al. <em>Crit Care Med.</em> 2001;29:748-752.",
+      url: "https://pubmed.ncbi.nlm.nih.gov/11373461/",
+      label: "PubMed 11373461",
+    },
+    schultheiss: {
+      short: "Schultheiß 2012",
+      cite: "Schultheiß C, Saugel B, Phillip V, et al. Continuous venovenous hemodialysis with regional citrate anticoagulation in patients with liver failure: a prospective observational study. <em>Crit Care.</em> 2012;16:R162.",
+      url: "https://doi.org/10.1186/cc11485",
+      label: "doi:10.1186/cc11485",
+    },
+  };
+
+  function extLink(href, html) {
+    return '<a href="' + href + '" target="_blank" rel="noopener noreferrer">' + html + "</a>";
+  }
+
+  /* Small "Source" line under a result: <p class="src-line" data-src="kdigo atn" data-lead="Dose"> */
+  function renderSrcLines() {
+    $$(".src-line[data-src]").forEach((el) => {
+      const ids = el.getAttribute("data-src").split(/\s+/).filter((k) => REFS[k]);
+      if (!ids.length) return;
+      const lead = el.getAttribute("data-lead");
+      el.innerHTML =
+        (lead ? '<span class="src-lead">' + lead + "</span> – " : "") +
+        '<span class="src-tag">Source:</span> ' +
+        ids.map((k) => extLink(REFS[k].url, REFS[k].short)).join(" · ") +
+        (el.hasAttribute("data-all") ? ' · <button type="button" class="src-all" data-about="sources">All sources</button>' : "");
+    });
+  }
+
+  function refItem(k) {
+    const r = REFS[k];
+    return "<li>" + r.cite + " " + extLink(r.url, r.label) + "</li>";
+  }
+  function refGroup(title, keys) {
+    return "<h4>" + title + "</h4><ul class=\"src-list\">" + keys.map(refItem).join("") + "</ul>";
+  }
+  ABOUT.sources = {
+    title: "Sources",
+    html:
+      '<p class="src-intro">Every calculation and recommendation in this app comes from the references below. Tap a link to read the source; it opens in Safari. The app itself stays offline.</p>' +
+      refGroup("Effluent dose and modality", ["kdigo", "atn", "renal", "macedo"]) +
+      refGroup("Filtration fraction and blood flow", ["neri", "murugan"]) +
+      refGroup("Heparin", ["kdigo", "joannidis07", "joannidis07b", "wetering", "reeves"]) +
+      refGroup("Citrate: rate and precautions", ["nct", "ifu", "smpc", "kdigo", "oudemans", "schneider", "morabito", "schultheiss"]) +
+      refGroup("Calcium ratio", ["nct", "oudemans", "schneider", "link", "meier"]),
+  };
+
+  /* Tappable links for the sources named in each About sheet. */
+  const SHEET_LINKS = {
+    "crrt-dose": ["kdigo", "atn", "renal", "macedo"],
+    "crrt-modality": ["kdigo", "atn", "renal"],
+    "crrt-rates": ["neri", "murugan"],
+    anticoag: ["kdigo", "joannidis07", "joannidis07b", "wetering", "reeves", "nct", "ifu", "smpc"],
+    citrate: ["nct", "ifu", "smpc", "kdigo", "oudemans", "schneider", "morabito", "link", "meier", "schultheiss"],
+  };
+  function sheetLinks(key) {
+    const keys = SHEET_LINKS[key];
+    if (!keys) return "";
+    return "<h4>Links to the sources above</h4><ul class=\"src-list\">" + keys.map(refItem).join("") + "</ul>";
+  }
+
   /* ── About sheets ── */
   const overlay = $("overlay");
   const sheet = $("sheet");
@@ -785,7 +958,8 @@
     if (!a) return;
     lastFocus = document.activeElement;
     $("sheet-title").textContent = a.title;
-    $("sheet-body").innerHTML = a.html;
+    $("sheet-body").innerHTML = a.html + sheetLinks(key);
+    $("sheet").scrollTop = 0;
     overlay.hidden = false;
     sheet.hidden = false;
     requestAnimationFrame(() => {
@@ -1041,6 +1215,7 @@
   });
 
   /* first paint */
+  renderSrcLines();
   syncModalityUi();
   syncHeparinBolusUi();
   syncAnticoagPanels();

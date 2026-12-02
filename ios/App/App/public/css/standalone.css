@@ -567,3 +567,52 @@ body::before {
     padding-bottom: calc(76px + var(--safe-b, env(safe-area-inset-bottom, 0px)));
   }
 }
+
+/* Citations: header Sources button and per-result "Source" lines.
+   Added for App Review guideline 1.4.1 (sources must be easy to find). */
+.top-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.src-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 14px 0 12px;
+  border-radius: 20px;
+  background: var(--teal);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: var(--shadow);
+  flex-shrink: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+.src-btn svg { width: 18px; height: 18px; }
+.src-btn:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.src-line {
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink-tertiary);
+}
+.src-line .src-lead { font-weight: 600; color: var(--ink-secondary); }
+.src-line .src-tag { font-weight: 700; }
+.src-line a { color: var(--teal); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.src-all {
+  color: var(--teal);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  padding: 0;
+  background: none;
+  display: inline;
+}
+.sheet .src-intro { margin-top: 0; }
+.sheet .src-list { list-style: none; padding-left: 0; }
+.sheet .src-list li { margin: 8px 0; font-size: 13.5px; line-height: 1.45; word-break: break-word; }
+.sheet .src-list a { display: inline-block; padding: 2px 0; text-decoration: underline; text-underline-offset: 2px; }
+@media print { .src-line, .src-btn { display: none !important; } }
+@media (max-width: 380px) {
+  .src-btn span { display: none; }
+  .src-btn { padding: 0 12px; }
+}
